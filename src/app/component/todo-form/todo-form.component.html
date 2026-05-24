@@ -1,0 +1,14 @@
+<div class="card">
+    <div class="card-body">
+        <h1 class="text-center">{{iseditmode ? "update" :'Add student'}}</h1>
+        <form #Todoform="ngForm" (ngSubmit)="onsubmit()">
+    
+    <div class="form-group">
+        <label for="">TodoItem</label>
+        <input type="text" class="form-control" ngModel name="TodoItem" required>
+    </div>
+    <button mat-raised-button color="primary"  [disabled]="Todoform.invalid" class="btn-block" *ngIf="!iseditmode">addtodo</button>
+    <button mat-raised-button color="primary" [disabled]="Todoform.invalid" type="button" (click)="onupdatetodo()"  class="btn-block"  *ngIf="iseditmode">Update</button>
+</form>
+    </div>
+</div>
